@@ -1,0 +1,14 @@
+{
+  "name": "taptap-auto-fill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "在本人已登录的 TapTap 开发者后台自动填充「创建游戏」表单（不自动提交）",
+  "main": "taptap-auto-fill.js",
+  "scripts": {
+    "start": "node taptap-auto-fill.js",
+    "dry": "node taptap-auto-fill.js --dry-run"
+  },
+  "dependencies": {
+    "playwright": "^1.61.1"
+  }
+}
