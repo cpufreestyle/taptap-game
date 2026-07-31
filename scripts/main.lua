@@ -20,6 +20,10 @@ require "LuaScripts/Utilities/Sample"
 -- 内购商店（IAP）；桌面端无配置时 getProducts 返回 nil，购买会优雅提示
 local Shop = require("urhox-libs/Shop")
 
+-- sdk 由 UrhoX 宿主在运行时注入，当前 EmmyLua 声明尚未覆盖该全局对象
+---@diagnostic disable-next-line: undefined-global
+local runtimeSdk = sdk
+
 -- 触摸控制器（含加速度计/重力感应；桌面端 Enable/读取均为安全空操作）
 local TouchController = require("urhox-libs.Input.TouchController")
 
@@ -260,8 +264,8 @@ local function watchAd(reward, onDone)
         showToast("看广告获得 " .. (reward or 50) .. " 星核币！", 2.2)
         if onDone then onDone() end
     end
-    if sdk and sdk.ShowRewardVideoAd then
-        sdk:ShowRewardVideoAd(function(res)
+    if runtimeSdk and runtimeSdk.ShowRewardVideoAd then
+        runtimeSdk:ShowRewardVideoAd(function(res)
             if res and res.success then grant()
             else showToast("广告未完整观看，未获得奖励", 2.2) end
         end)
