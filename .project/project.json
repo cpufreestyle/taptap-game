@@ -27,21 +27,21 @@
       "./game_material/SCREENSHOT_2026-07-19T11-02-06_02.jpg",
       "./game_material/SCREENSHOT_2026-07-19T11-02-06_03.png"
     ],
-    "promotional_image": "./game_material/PROMO_2026-07-19T11-02-06_01.jpg",
+    "promotional_image": "./game_material/promotional.png",
     "icon_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/ICON_2026-07-19T11-02-06_01.jpg",
     "screenshot_urls": [
       "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/SCREENSHOT_2026-07-19T11-02-06_01.png",
       "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/SCREENSHOT_2026-07-19T11-02-06_02.jpg",
       "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/SCREENSHOT_2026-07-19T11-02-06_03.png"
     ],
-    "promotional_image_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/PROMO_2026-07-19T11-02-06_01.jpg",
+    "promotional_image_url": "https://tapcode-sce.spark.xd.com/assets/game_material/p_ivvc/promotional.png",
     "cover_horizontal": "./game_material/COVER_HORIZONTAL_2026-07-19T11-03-10_01.png",
     "cover_horizontal_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/COVER_HORIZONTAL_2026-07-19T11-03-10_01.png",
     "cover_vertical": "./game_material/cover_vertical.png",
     "cover_vertical_url": "https://tapcode-sce.spark.xd.com/assets/game_material/p_ivvc/cover_vertical.png"
   },
   "metadata": {
-    "updated_at": "2026-07-31T08:22:04.223Z",
+    "updated_at": "2026-07-31T08:27:43.609Z",
     "promo_dependent_hash": "f93878a7b42dd2f20ba8885bfa6d35e4"
   }
 }
