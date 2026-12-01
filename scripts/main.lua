@@ -1,6 +1,6 @@
 -- ============================================================================
 -- 星核收集 (Star Core Collector)  —  创新版
--- 纯 NanoVG 渲染的休闲游戏，支持横竖屏切换 + 激励广告 + 内购商店
+-- 纯 NanoVG 渲染的休闲游戏，支持横竖屏切换 + 激励广告（无内购）
 --   玩法：移动底部收集器接住下落星核（+分/连击），躲开炸弹（-1 命）
 --   创新机制：
 --     · 黄金星核  → 5 分
@@ -8,17 +8,13 @@
 --     · 冰冻道具  → 4.5s 全场下落减速 40%（子弹时间）
 --     · FEVER 狂热 → 连击达 12 触发 6s，分数翻倍 + 彩虹光效
 --     · 横向摆动  → 部分星核走正弦曲线下落，不再是直上直下
---   商业化：
+--   商业化：仅激励广告（无内购、无需版号）
 --     · 广告  → sdk:ShowRewardVideoAd（桌面端引擎自动走 FakeAd 模拟）
---     · 商店  → urhox-libs/Shop（IAP，需在 TapTap 客户端内购买）
 --   状态：menu -> playing -> gameover
 --   输入：鼠标移动 / 触摸拖动 / 键盘 ←→·A D / 手机重力感应 控制收集器；点击/空格 开始或重玩
 -- ============================================================================
 
 require "LuaScripts/Utilities/Sample"
-
--- 内购商店（IAP）；桌面端无配置时 getProducts 返回 nil，购买会优雅提示
-local Shop = require("urhox-libs/Shop")
 
 -- 触摸控制器（含加速度计/重力感应；桌面端 Enable/读取均为安全空操作）
 local TouchController = require("urhox-libs.Input.TouchController")
@@ -92,9 +88,8 @@ local stars      = {}
 local spawnTimer = 0
 
 -- 商业化 / UI 状态
-local coins      = 0           -- 星核币（看广告/内购获得）
+local coins      = 0           -- 星核币（仅看广告获得；游戏内不消耗，仅作累计展示）
 local forcedOrient = nil       -- nil=自动, "portrait", "landscape"
-local storeOpen  = false       -- 商店面板是否打开
 local buttons    = {}          -- 当前帧可点击区域（设计坐标）
 local toast      = { text = "", t = 0 }
 
@@ -251,7 +246,7 @@ local function showToast(text, dur)
 end
 
 -- ----------------------------------------------------------------------------
--- 商业化：广告 / 商店
+-- 商业化：激励广告（无内购）
 -- ----------------------------------------------------------------------------
 -- 看广告：成功发放星核币；未完整观看不发奖。桌面无广告 SDK 时直接发放（便于预览）
 local function watchAd(reward, onDone)
@@ -278,31 +273,6 @@ local function reviveByAd()
         spawnTimer = 0
         state = "playing"
     end)
-end
-
-local function openStore() storeOpen = true end
-local function closeStore() storeOpen = false end
-
-local function buyProduct(sku)
-    Shop.purchase(sku, function(res)
-        if res and res.ok then
-            showToast("购买成功，发货中…", 2.5)
-        else
-            showToast((res and res.message) or "购买失败，请在 TapTap 客户端内购买", 2.6)
-        end
-    end)
-end
-
--- 取商品列表；无 IAP 配置时给一份友好降级列表（仍可点击，平台会提示需在客户端购买）
-local function getShopList()
-    local products = Shop.getProducts()
-    if products and #products > 0 then return products, false end
-    return {
-        { sku_id = "coin_pack_100", name = "星核币 x100", price = 6 },
-        { sku_id = "coin_pack_600", name = "星核币 x600", price = 30 },
-        { sku_id = "remove_ads",    name = "去广告特权",   price = 18 },
-        { sku_id = "vip_month",     name = "VIP 月卡",     price = 30 },
-    }, true
 end
 
 -- ----------------------------------------------------------------------------
@@ -367,7 +337,6 @@ local function resetGame()
     shake, flash = 0, 0
     shield, freezeTimer, feverTimer = false, 0, 0
     catcher.x = DW / 2; catcher.targetX = catcher.x
-    storeOpen = false
     state = "playing"
     gravityCalSamples = {}; gravityBaseX = 0   -- 进入游戏时重新校准重力基线
 end
@@ -562,7 +531,6 @@ function HandleClick(eventType, eventData)
     local p = pointerPos()
     local act = hitButton(p.x, p.y)
     if act then act(); return end
-    if storeOpen then return end   -- 商店打开时点空白处不开始游戏
     onTap()
 end
 
@@ -916,57 +884,8 @@ function DrawHUD(width, height)
     drawTiltButton(width, height)
 end
 
--- 商店面板
-function DrawStore(width, height)
-    nvgBeginPath(nvg); nvgRect(nvg, 0, 0, width, height)
-    nvgFillColor(nvg, nvgRGBA(6, 8, 24, 220)); nvgFill(nvg)
-
-    nvgFontFace(nvg, "sans")
-    nvgTextAlign(nvg, NVG_ALIGN_CENTER + NVG_ALIGN_MIDDLE)
-
-    nvgFontSize(nvg, 34)
-    nvgFillColor(nvg, nvgRGBA(255, 255, 255, 255))
-    nvgText(nvg, width / 2, 56, "星核商店", nil)
-
-    local list, isFallback = getShopList()
-    if isFallback then
-        nvgFontSize(nvg, 13)
-        nvgFillColor(nvg, nvgRGBA(180, 200, 240, 220))
-        nvgText(nvg, width / 2, 88,
-            "当前为预览：正式购买请在 TapTap 客户端内打开本游戏", nil)
-    end
-
-    local rowH = 64
-    local startY = (isFallback and 116 or 92)
-    local x0 = width * 0.5
-    for i, p in ipairs(list) do
-        local ry = startY + (i - 1) * rowH
-        -- 行底
-        nvgBeginPath(nvg)
-        nvgRoundedRect(nvg, x0 - width * 0.42, ry, width * 0.84, rowH - 12, 12)
-        nvgFillColor(nvg, nvgRGBA(40, 46, 78, 255)); nvgFill(nvg)
-
-        nvgTextAlign(nvg, NVG_ALIGN_LEFT + NVG_ALIGN_MIDDLE)
-        nvgFontSize(nvg, 17)
-        nvgFillColor(nvg, nvgRGBA(255, 255, 255, 255))
-        local price = (p.price and p.price > 0) and ("  ¥" .. p.price) or ""
-        nvgText(nvg, x0 - width * 0.42 + 16, ry + (rowH - 12) / 2, p.name .. price, nil)
-
-        -- 购买按钮
-        pushButton(x0 + width * 0.42 - 52, ry + (rowH - 12) / 2, 80, 40,
-            "购买", function() buyProduct(p.sku_id) end, nvgRGBA(46, 150, 90, 255))
-    end
-
-    -- 返回
-    pushButton(width / 2, height - 50, 160, 46, "返回", closeStore, nvgRGBA(70, 80, 120, 255))
-end
-
--- 菜单 / 结束覆盖层 / 商店
+-- 菜单 / 结束覆盖层
 function DrawOverlay(width, height)
-    if storeOpen then
-        DrawStore(width, height)
-        return
-    end
     if state == "playing" then return end
 
     nvgBeginPath(nvg); nvgRect(nvg, 0, 0, width, height)
@@ -1006,8 +925,7 @@ function DrawOverlay(width, height)
         nvgFillColor(nvg, nvgRGBA(255, 220, 120, 255))
         nvgText(nvg, width / 2, height / 2 + 44, "星核币 " .. coins, nil)
 
-        pushButton(width / 2, height / 2 + 92, 220, 46, "📺 看广告 +50", function() watchAd(50) end, nvgRGBA(46, 120, 220, 255))
-        pushButton(width / 2, height / 2 + 148, 220, 46, "🛒 商店", openStore, nvgRGBA(46, 150, 90, 255))
+        pushButton(width / 2, height / 2 + 120, 220, 46, "📺 看广告 +50", function() watchAd(50) end, nvgRGBA(46, 120, 220, 255))
 
         nvgFontSize(nvg, 13)
         nvgFillColor(nvg, nvgRGBA(150, 170, 210, 220))
@@ -1036,8 +954,7 @@ function DrawOverlay(width, height)
         nvgFillColor(nvg, nvgRGBA(255, 220, 120, 255))
         nvgText(nvg, width / 2, height / 2 + 8, "星核币 " .. coins, nil)
 
-        pushButton(width / 2, height / 2 + 52, 220, 46, "📺 看广告复活", reviveByAd, nvgRGBA(46, 120, 220, 255))
-        pushButton(width / 2, height / 2 + 108, 220, 46, "🛒 商店", openStore, nvgRGBA(46, 150, 90, 255))
+        pushButton(width / 2, height / 2 + 100, 220, 46, "📺 看广告复活", reviveByAd, nvgRGBA(46, 120, 220, 255))
 
         nvgFontSize(nvg, 13)
         nvgFillColor(nvg, nvgRGBA(150, 170, 210, 220))

@@ -55,3 +55,5 @@ minigame/
 上架说明_889164.md
 android/.gradle/
 android/app/build/
+auto-fill/cookies.json
+auto-fill/node_modules/
