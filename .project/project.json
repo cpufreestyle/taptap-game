@@ -5,7 +5,7 @@
     "id": "1958774601"
   },
   "entry": "main.lua",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "taptap_publish": {
     "title": "星核收集",
     "description": "【操作说明】拖动屏幕底部的反弹板左右移动，接住从天而降的能量星核；连续接住可触发连击、分数翻倍。注意躲避炸弹与障碍物，漏接或撞弹会扣血直至结束。支持横竖屏自适应：竖屏单手拖动、横屏双手操作皆可。观看激励广告可领取星核币，冲击更高分数！",
@@ -39,7 +39,7 @@
     "square_promotional_image_url": "https://img-tc.tapimg.com/market/images/37d8a71479b763ae9a795f631eb02bfa.png"
   },
   "metadata": {
-    "updated_at": "2026-12-01T12:08:17.868Z",
+    "updated_at": "2026-12-01T12:08:22.292Z",
     "promo_dependent_hash": "f93878a7b42dd2f20ba8885bfa6d35e4"
   },
   "dc_publish_sync": {
@@ -63,6 +63,6 @@
       ]
     },
     "pending": {},
-    "baseGameplayDemoVideoId": 6181274
+    "baseGameplayDemoVideoId": 5779117
   }
 }
