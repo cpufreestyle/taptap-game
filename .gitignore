@@ -39,3 +39,5 @@ urhox-libs/
 AGENTS.md
 CLAUDE.md
 /.cache/
+auto-fill/cookies.json
+auto-fill/node_modules/
