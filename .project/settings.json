@@ -18,7 +18,12 @@
       "../assets",
       "../scripts"
     ],
-    "asset_ignores": []
+    "asset_ignores": [
+      "assets/video/**",
+      "assets/image/合成星核_*",
+      "assets/.DS_Store",
+      "**/.DS_Store"
+    ]
   },
   "@runtime": {
     "multiplayer": {
