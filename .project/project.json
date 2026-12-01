@@ -8,7 +8,7 @@
   "version": "1.3.0",
   "taptap_publish": {
     "title": "星核收集",
-    "description": "星核收集 Star Core Collector：滑动接住从天而降的能量星核，躲避炸弹与障碍物，连击越久收集越多。支持横竖屏自适应切换，可观看激励广告领取星核币、看广告复活。考验反应与节奏的休闲小游戏，挑战你的最高收集数！",
+    "description": "【操作说明】拖动屏幕底部的反弹板左右移动，接住从天而降的能量星核；连续接住可触发连击、分数翻倍。注意躲避炸弹与障碍物，漏接或撞弹会扣血直至结束。支持横竖屏自适应：竖屏单手拖动、横屏双手操作皆可。观看激励广告可领取星核币，冲击更高分数！",
     "category": "casual",
     "screen_orientation": "portrait",
     "collection_type": "sce",
@@ -27,21 +27,21 @@
       "./game_material/SCREENSHOT_2026-07-19T11-02-06_02.jpg",
       "./game_material/SCREENSHOT_2026-07-19T11-02-06_03.png"
     ],
-    "promotional_image": "./game_material/PROMO_2026-07-19T11-02-06_01.jpg",
+    "promotional_image": "./game_material/promotional.png",
     "icon_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/ICON_2026-07-19T11-02-06_01.jpg",
     "screenshot_urls": [
       "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/SCREENSHOT_2026-07-19T11-02-06_01.png",
       "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/SCREENSHOT_2026-07-19T11-02-06_02.jpg",
       "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/SCREENSHOT_2026-07-19T11-02-06_03.png"
     ],
-    "promotional_image_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/PROMO_2026-07-19T11-02-06_01.jpg",
+    "promotional_image_url": "https://tapcode-sce.spark.xd.com/assets/game_material/p_ivvc/promotional.png",
     "cover_horizontal": "./game_material/COVER_HORIZONTAL_2026-07-19T11-03-10_01.png",
     "cover_horizontal_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/COVER_HORIZONTAL_2026-07-19T11-03-10_01.png",
-    "cover_vertical": "./game_material/COVER_VERTICAL_2026-07-19T11-03-37_01.png",
-    "cover_vertical_url": "https://tapcode-sce.spark.xd.com/assets/game_material/星核收集/COVER_VERTICAL_2026-07-19T11-03-37_01.png"
+    "cover_vertical": "./game_material/cover_vertical.png",
+    "cover_vertical_url": "https://tapcode-sce.spark.xd.com/assets/game_material/p_ivvc/cover_vertical.png"
   },
   "metadata": {
-    "updated_at": "2026-07-19T15:10:39.816Z",
+    "updated_at": "2026-07-31T08:27:43.609Z",
     "promo_dependent_hash": "f93878a7b42dd2f20ba8885bfa6d35e4"
   }
 }
