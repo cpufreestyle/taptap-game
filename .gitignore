@@ -41,3 +41,6 @@ CLAUDE.md
 /.cache/
 auto-fill/cookies.json
 auto-fill/node_modules/
+
+# 支付服务端（已移除，勿再入库）
+server/
